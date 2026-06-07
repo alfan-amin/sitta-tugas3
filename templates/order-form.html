@@ -1,0 +1,112 @@
+<div>
+
+    <div class="page-header">
+
+        <div>
+            <h2>Pemesanan Bahan Ajar</h2>
+            <p>Form untuk menambahkan Delivery Order bahan ajar baru.</p>
+        </div>
+
+    </div>
+
+    <div class="order-card">
+
+        <h3>Form Tambah Delivery Order</h3>
+
+        <div class="order-form-grid" @keyup.enter="submitOrder">
+
+            <div class="form-field">
+                <label>Nomor DO</label>
+                <input type="text" v-model="form.nomorDO" readonly>
+            </div>
+
+            <div class="form-field">
+                <label>NIM</label>
+                <input type="text" placeholder="Masukkan NIM" v-model.trim="form.nim">
+            </div>
+
+            <div class="form-field">
+                <label>Nama Mahasiswa</label>
+                <input type="text" placeholder="Masukkan nama mahasiswa" v-model.trim="form.nama">
+            </div>
+
+            <div class="form-field">
+                <label>Ekspedisi</label>
+                <select v-model="form.ekspedisi">
+                    <option value="">Pilih Ekspedisi</option>
+
+                    <option 
+                        v-for="item in pengirimanList"
+                        :key="item.kode"
+                        :value="item.nama">
+
+                        {{ item.nama }}
+
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Paket Bahan Ajar</label>
+                <select v-model="form.paket">
+                    <option value="">Pilih Paket</option>
+
+                    <option 
+                        v-for="item in paket"
+                        :key="item.kode"
+                        :value="item.kode">
+
+                        {{ item.kode }} - {{ item.nama }}
+
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Tanggal Kirim</label>
+                <input type="date" v-model="form.tanggalKirim">
+            </div>
+
+            <div class="form-field">
+                <label>Total Harga</label>
+                <input type="text" :value="form.total | rupiah" readonly>
+            </div>
+
+        </div>
+
+        <div class="paket-preview" v-if="selectedPaket">
+
+            <h3>Detail Paket Bahan Ajar</h3>
+
+            <p>
+                <strong>{{ selectedPaket.kode }}</strong>
+                -
+                {{ selectedPaket.nama }}
+            </p>
+
+            <p>
+                Harga Paket:
+                <strong>{{ selectedPaket.harga | rupiah }}</strong>
+            </p>
+
+            <p>Isi Paket:</p>
+
+            <ul>
+                <li 
+                    v-for="(item, index) in selectedPaket.isi"
+                    :key="index">
+
+                    {{ item }}
+
+                </li>
+            </ul>
+
+        </div>
+
+        <button class="primary-btn" @click="submitOrder">
+            Simpan Delivery Order
+        </button>
+
+    </div>
+
+</div>

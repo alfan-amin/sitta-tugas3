@@ -1,0 +1,170 @@
+<div>
+
+    <div class="page-header">
+
+        <div>
+            <h2>Tracking Delivery Order</h2>
+            <p>Cari status pengiriman bahan ajar berdasarkan Nomor DO atau NIM.</p>
+        </div>
+
+    </div>
+
+    <div class="tracking-card">
+
+        <h3>Pencarian Tracking</h3>
+
+        <div class="tracking-search">
+
+            <input 
+                type="text"
+                placeholder="Masukkan Nomor DO atau NIM"
+                v-model.trim="keyword"
+                @keyup.enter="searchTracking"
+                @keyup.esc="resetSearch">
+
+            <button class="primary-btn" @click="searchTracking">
+                Cari
+            </button>
+
+            <button class="reset-btn" @click="resetSearch">
+                Reset
+            </button>
+
+        </div>
+
+        <p class="hint">
+            Tekan <strong>Enter</strong> untuk mencari, tekan <strong>Esc</strong> untuk reset.
+        </p>
+
+    </div>
+
+    <div class="tracking-result-card" v-if="result">
+
+        <h3>Detail Pengiriman</h3>
+
+        <div class="detail-grid">
+
+            <p>
+                <strong>Nomor DO:</strong>
+                {{ result.nomorDO }}
+            </p>
+
+            <p>
+                <strong>NIM:</strong>
+                {{ result.nim }}
+            </p>
+
+            <p>
+                <strong>Nama:</strong>
+                {{ result.nama }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ result.status }}
+            </p>
+
+            <p>
+                <strong>Ekspedisi:</strong>
+                {{ result.ekspedisi }}
+            </p>
+
+            <p>
+                <strong>Tanggal Kirim:</strong>
+                {{ result.tanggalKirim | tanggalIndo }}
+            </p>
+
+            <p>
+                <strong>Paket:</strong>
+                {{ result.paket }}
+            </p>
+
+            <p>
+                <strong>Total:</strong>
+                {{ result.total | rupiah }}
+            </p>
+
+        </div>
+
+        <hr>
+
+        <h3>Tambah Progress Perjalanan</h3>
+
+        <div class="progress-form">
+
+            <input 
+                type="text"
+                placeholder="Masukkan keterangan progress"
+                v-model.trim="progressText"
+                @keyup.enter="addProgress">
+
+            <button class="primary-btn" @click="addProgress">
+                Tambah Progress
+            </button>
+
+        </div>
+
+        <div class="timeline">
+
+            <h3>Riwayat Perjalanan</h3>
+
+            <div 
+                class="timeline-item"
+                v-for="(item, index) in result.perjalanan"
+                :key="index">
+
+                <h4>{{ item.waktu | waktuIndo }}</h4>
+                <p>{{ item.keterangan }}</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="tracking-result-card" v-else-if="hasSearched">
+
+        <h3>Data Tidak Ditemukan</h3>
+        <p>Nomor DO atau NIM yang dicari tidak tersedia.</p>
+
+    </div>
+
+    <div class="table-card">
+
+        <h2>Daftar Delivery Order</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nomor DO</th>
+                    <th>NIM</th>
+                    <th>Nama</th>
+                    <th>Status</th>
+                    <th>Ekspedisi</th>
+                    <th>Tanggal Kirim</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr v-for="(item, index) in trackingList" :key="item.nomorDO">
+
+                    <td>{{ index + 1 }}</td>
+                    <td>{{ item.nomorDO }}</td>
+                    <td>{{ item.nim }}</td>
+                    <td>{{ item.nama }}</td>
+                    <td>{{ item.status }}</td>
+                    <td>{{ item.ekspedisi }}</td>
+                    <td>{{ item.tanggalKirim | tanggalIndo }}</td>
+                    <td>{{ item.total | rupiah }}</td>
+
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

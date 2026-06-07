@@ -1,0 +1,19 @@
+<div class="status-wrapper"
+     @mouseenter="showTooltip = true"
+     @mouseleave="showTooltip = false">
+
+    <span 
+        class="status-badge"
+        :class="statusClass">
+
+        {{ statusText }}
+
+    </span>
+
+    <div 
+        class="tooltip-box"
+        v-show="showTooltip"
+        v-html="item.catatanHTML">
+    </div>
+
+</div>

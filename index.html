@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITTA - Tugas Praktik 3</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <div id="app">
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-logo"><img src="assets/img/logo-ut.png" alt="logo-ut"></div>
+
+                <div>
+                    <h2>SITTA</h2>
+                    <p>Tugas Praktik 3</p>
+                </div>
+            </div>
+
+            <div class="sidebar-menu">
+
+                <button 
+                    :class="{ active: tab === 'stok' }"
+                    @click="tab = 'stok'">
+
+                    📚 Stok Bahan Ajar
+
+                </button>
+
+                <button 
+                    :class="{ active: tab === 'tracking' }"
+                    @click="tab = 'tracking'">
+
+                    🚚 Tracking DO
+
+                </button>
+
+                <button 
+                    :class="{ active: tab === 'order' }"
+                    @click="tab = 'order'">
+
+                    📝 Pemesanan
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <div class="topbar">
+                <h1>Sistem Bahan Ajar UT</h1>
+                <p>
+                    Implementasi Vue Component, Template, Custom Element, Directive, Watcher, dan Filter
+                </p>
+            </div>
+
+            <div v-if="loading" class="panel">
+                Memuat data...
+            </div>
+
+            <div v-else-if="error" class="panel error">
+                {{ error }}
+            </div>
+
+            <div v-else>
+
+                <!-- TAB STOK -->
+                <section v-show="tab === 'stok'">
+
+                    <ba-stock-table 
+                        :items="state.stok"
+                        :upbjj-list="state.upbjjList"
+                        :kategori-list="state.kategoriList">
+                    </ba-stock-table>
+
+                </section>
+
+                <!-- TAB TRACKING -->
+                <section v-show="tab === 'tracking'">
+
+                    <ba-do-tracking 
+                        :tracking="state.tracking">
+                    </ba-do-tracking>
+
+                </section>
+
+                <!-- TAB ORDER -->
+                <section v-show="tab === 'order'">
+
+                    <ba-order-form
+                        :pengiriman-list="state.pengirimanList"
+                        :paket="state.paket"
+                        :tracking="state.tracking"
+                        @add-order="addOrder">
+                    </ba-order-form>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+
+    <script src="js/services/api.js"></script>
+
+    <script src="js/components/status-badge.js"></script>
+    <script src="js/components/app-modal.js"></script>
+    <script src="js/components/stock-table.js"></script>
+    <script src="js/components/do-tracking.js"></script>
+    <script src="js/components/order-form.js"></script>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<div>
+
+    <div class="page-header">
+
+        <div>
+            <h2>Daftar Stok Bahan Ajar</h2>
+            <p>Kelola data stok bahan ajar untuk seluruh UT Daerah.</p>
+        </div>
+
+        <button class="primary-btn" @click="openCreateForm">
+            + Tambah Data
+        </button>
+
+    </div>
+
+    <div class="filter-card">
+
+        <div class="filter-header">
+            <div>
+                <h2>Filter Data Stok</h2>
+                <p>Gunakan filter untuk mencari stok bahan ajar sesuai kebutuhan.</p>
+            </div>
+
+            <button class="reset-btn" @click="resetFilter">
+                Reset Filter
+            </button>
+        </div>
+
+        <div class="filter-grid">
+
+            <div>
+                <label>UT Daerah</label>
+                <select v-model="filter.upbjj">
+                    <option value="">Semua UT Daerah</option>
+
+                    <option 
+                        v-for="item in upbjjList"
+                        :key="item"
+                        :value="item">
+
+                        {{ item }}
+
+                    </option>
+                </select>
+            </div>
+
+            <div v-if="filter.upbjj">
+                <label>Kategori Mata Kuliah</label>
+                <select v-model="filter.kategori">
+                    <option value="">Semua Kategori</option>
+
+                    <option 
+                        v-for="item in kategoriOptions"
+                        :key="item"
+                        :value="item">
+
+                        {{ item }}
+
+                    </option>
+                </select>
+            </div>
+
+            <div>
+                <label>Urutkan Berdasarkan</label>
+                <select v-model="filter.sortBy">
+                    <option value="">Tanpa Sort</option>
+                    <option value="judul">Judul Mata Kuliah</option>
+                    <option value="qty">Jumlah Stok</option>
+                    <option value="harga">Harga</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="filter-options">
+
+            <label class="check-card">
+                <input type="checkbox" v-model="filter.menipis">
+                <span>⚠️ Stok Menipis</span>
+            </label>
+
+            <label class="check-card">
+                <input type="checkbox" v-model="filter.kosong">
+                <span>❌ Stok Kosong</span>
+            </label>
+
+        </div>
+
+    </div>
+
+    <div class="table-card">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Kode / Nama Mata Kuliah</th>
+                    <th>Kategori</th>
+                    <th>UT Daerah</th>
+                    <th>Lokasi Rak</th>
+                    <th>Harga</th>
+                    <th>Qty</th>
+                    <th>Safety</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr v-for="(item, index) in filteredItems" :key="item.kode">
+
+                    <td>{{ index + 1 }}</td>
+
+                    <td>
+                        <strong v-text="item.kode"></strong>
+                        <br>
+                        <span>{{ item.judul }}</span>
+                    </td>
+
+                    <td>{{ item.kategori }}</td>
+
+                    <td>{{ item.upbjj }}</td>
+
+                    <td>{{ item.lokasiRak }}</td>
+
+                    <td>{{ item.harga | rupiah }}</td>
+
+                    <td>{{ item.qty | buah }}</td>
+
+                    <td>{{ item.safety | buah }}</td>
+
+                    <td>
+                        <status-badge :item="item"></status-badge>
+                    </td>
+
+                    <td>
+                        <div class="action-btn-group">
+
+                            <button class="edit-btn" @click="openEditForm(item)">
+                                Edit
+                            </button>
+
+                            <button class="delete-btn" @click="deleteItem(item)">
+                                Delete
+                            </button>
+
+                        </div>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="empty-state" v-show="filteredItems.length === 0">
+            Data stok bahan ajar tidak ditemukan.
+        </div>
+
+    </div>
+
+    <app-modal
+        :show="showModal"
+        :title="modalTitle"
+        @close="closeModal">
+
+        <div class="stock-form-grid" @keyup.enter="saveItem">
+
+            <input type="text" placeholder="Kode Mata Kuliah" v-model.trim="form.kode">
+
+            <input type="text" placeholder="Nama Mata Kuliah" v-model.trim="form.judul">
+
+            <select v-model="form.kategori">
+                <option value="">Pilih Kategori</option>
+
+                <option 
+                    v-for="item in kategoriList"
+                    :key="item"
+                    :value="item">
+
+                    {{ item }}
+
+                </option>
+            </select>
+
+            <select v-model="form.upbjj">
+                <option value="">Pilih UT Daerah</option>
+
+                <option 
+                    v-for="item in upbjjList"
+                    :key="item"
+                    :value="item">
+
+                    {{ item }}
+
+                </option>
+            </select>
+
+            <input type="text" placeholder="Lokasi Rak" v-model.trim="form.lokasiRak">
+
+            <input type="number" placeholder="Harga" v-model.number="form.harga">
+
+            <input type="number" placeholder="Jumlah Stok" v-model.number="form.qty">
+
+            <input type="number" placeholder="Safety Stock" v-model.number="form.safety">
+
+        </div>
+
+        <textarea 
+            placeholder="Catatan HTML"
+            v-model="form.catatanHTML"
+            @keyup.enter="saveItem">
+        </textarea>
+
+        <template slot="footer">
+
+            <button class="reset-btn" @click="closeModal">
+                Batal
+            </button>
+
+            <button class="primary-btn" @click="saveItem">
+                {{ editMode ? 'Update Data' : 'Simpan Data' }}
+            </button>
+
+        </template>
+
+    </app-modal>
+
+</div>
